@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Scheduler with Priority Queue</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Task Scheduler with Priority Queue</h1>
+            <p class="subtitle">Min-Heap based task scheduling visualization</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="control-panel">
+                <h2>Task Controls</h2>
+                <div class="form-group">
+                    <label for="taskName">Task Name</label>
+                    <input type="text" id="taskName" placeholder="Enter task name" value="Task ">
+                </div>
+                
+                <div class="form-group">
+                    <label for="taskPriority">Priority</label>
+                    <select id="taskPriority">
+                        <option value="0">Critical (0)</option>
+                        <option value="1">High (1)</option>
+                        <option value="2" selected>Medium (2)</option>
+                        <option value="3">Low (3)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="taskDuration">Duration (minutes)</label>
+                    <input type="number" id="taskDuration" min="1" max="1440" value="30" step="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="taskDeadline">Deadline (Optional)</label>
+                    <input type="datetime-local" id="taskDeadline">
+                </div>
+                
+                <button id="addTaskBtn">Add Task to Scheduler</button>
+                <button id="executeTaskBtn">Execute Next Task</button>
+                <button id="clearTasksBtn">Clear All Tasks</button>
+                <button id="autoScheduleBtn">Auto Schedule (5 tasks)</button>
+                
+                <div class="task-list">
+                    <h3>Pending Tasks</h3>
+                    <div id="tasksContainer"></div>
+                </div>
+            </div>
+            
+            <div class="visualization">
+                <h2>Min-Heap Visualization</h2>
+                <div class="heap-container">
+                    <div class="heap" id="heapVisualization">
+                        <!-- Heap nodes will be generated here by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="execution-log">
+                    <h3>Execution Log</h3>
+                    <div id="logContainer"></div>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalTasks">0</div>
+                        <div class="stat-label">Total Tasks</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="executedTasks">0</div>
+                        <div class="stat-label">Executed Tasks</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="pendingTasks">0</div>
+                        <div class="stat-label">Pending Tasks</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalTime">0m</div>
+                        <div class="stat-label">Total Time</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Collapsible Help Section -->
+        <div class="help-section">
+            <div class="help-header">
+                <h2>📚 Priority Queue Theory Help</h2>
+                <button class="toggle-help" id="toggleHelp">Show Theory</button>
+            </div>
+            <div class="theory-content" id="theoryContent" style="display: none;">
+                <div class="theory-point">
+                    <h3>What is a Priority Queue?</h3>
+                    <p>A priority queue is an abstract data type where each element has a "priority" associated with it. Elements with higher priority are served before elements with lower priority.</p>
+                </div>
+
+                <div class="theory-point">
+                    <h3>Min-Heap Implementation</h3>
+                    <p>This scheduler uses a <strong>Min-Heap</strong> where the smallest priority number (0 = highest) is always at the root:</p>
+                    <ul>
+                        <li><strong>Parent-Child Relationship:</strong> For any node at index i:
+                            <ul>
+                                <li>Left child: 2*i + 1</li>
+                                <li>Right child: 2*i + 2</li>
+                                <li>Parent: floor((i-1)/2)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Heap Property:</strong> Parent priority ≤ Children priorities</li>
+                    </ul>
+                </div>
+
+                <div class="theory-point">
+                    <h3>Time Complexity</h3>
+                    <div class="complexity-table">
+                        <div class="complexity-row">
+                            <span class="operation">Insertion (addTask)</span>
+                            <span class="complexity">O(log n)</span>
+                        </div>
+                        <div class="complexity-row">
+                            <span class="operation">Extraction (executeTask)</span>
+                            <span class="complexity">O(log n)</span>
+                        </div>
+                        <div class="complexity-row">
+                            <span class="operation">Peek (get next task)</span>
+                            <span class="complexity">O(1)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theory-point">
+                    <h3>Key Operations</h3>
+                    <div class="operations">
+                        <div class="operation-item">
+                            <h4>Heapify Up (Bubble Up)</h4>
+                            <p>When adding a new task, it's placed at the end and "bubbled up" by comparing with its parent until heap property is restored.</p>
+                        </div>
+                        <div class="operation-item">
+                            <h4>Heapify Down (Bubble Down)</h4>
+                            <p>After removing the root, the last element becomes root and "bubbles down" by comparing with children until heap property is restored.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theory-point">
+                    <h3>Real-World Applications</h3>
+                    <ul>
+                        <li><strong>Task Scheduling:</strong> OS process scheduling</li>
+                        <li><strong>Dijkstra's Algorithm:</strong> Shortest path finding</li>
+                        <li><strong>Hospital Triage:</strong> Emergency room patient prioritization</li>
+                        <li><strong>Network Routing:</strong> Packet prioritization</li>
+                        <li><strong>Event Simulation:</strong> Discrete event simulation</li>
+                    </ul>
+                </div>
+
+                <div class="theory-point">
+                    <h3>Deadline-Based Prioritization</h3>
+                    <p>This implementation supports optional deadlines. Tasks approaching their deadlines may receive priority boosts to ensure timely completion.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="explanation">
+            <h2>Priority Queue Implementation</h2>
+            <p>This min-heap based priority queue ensures efficient task scheduling:</p>
+            <ul>
+                <li><strong>Insertion (O(log n)):</strong> Tasks are added and bubbled up to maintain heap property</li>
+                <li><strong>Extraction (O(log n)):</strong> Highest priority task is always at root, heap is rebuilt after removal</li>
+                <li><strong>Heap Property:</strong> Parent priority ≤ Children priorities</li>
+                <li><strong>Time Management:</strong> All durations are in minutes with automatic hour conversion</li>
+                <li><strong>Deadline Support:</strong> Optional deadline dates for time-sensitive tasks</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
